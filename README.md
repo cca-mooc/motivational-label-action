@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Add motivation
-        uses: ./. # or ghcr/owner/repo@v1 when published
+        uses: cca-mooc/motivational-label-action@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           label: motivational
