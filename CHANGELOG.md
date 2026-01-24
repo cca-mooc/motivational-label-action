@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.0.2] - 2026-01-24
+- **Fix README example**. It requires the env var for github token to be set explicitly.
+
 ## [3.0.1] - 2026-01-24
 
 ### Fixed
