@@ -10,6 +10,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
 
+permissions:
+  pull-requests: write
+
 jobs:
   motivate:
     runs-on: ubuntu-latest
@@ -18,13 +21,13 @@ jobs:
       - name: Add motivation
         uses: cca-mooc/motivational-label-action@v1
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ github.token }}
           label: motivational
 ```
 
 ## Inputs
 
-- `github-token` (optional): Token used to post the comment. Defaults to `${{ github.token }}`.
+- `github-token` (required): Token used to post the comment.
 - `label` (optional): Label that triggers the motivational comment. Defaults to `motivational`.
 - Quotes are fetched dynamically from https://type.fit/api/quotes.
 
