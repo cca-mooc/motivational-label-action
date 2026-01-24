@@ -39,23 +39,6 @@ permissions:
 
 Quotes are fetched dynamically from https://type.fit/api/quotes.
 
-## Versioning
-
-Consumers of this action can choose how strictly to pin versions:
-
-- Use `@v3` to get the latest non-breaking v3.x updates.
-- Use `@v3.0.0` to pin to a specific release.
-- For maximum supply-chain security, pin to a full commit SHA.
-
-Maintainers: keep the movable major tag up to date with the latest v3 release. For example, after publishing `v3.0.0`, set `v3` to point to that tag:
-
-```bash
-# Create or update the major tag to the v3.0.0 release
-git tag -f v3 v3.0.0
-# Push the major tag (force is expected when moving the tag between releases)
-git push origin v3 --force
-```
-
 ## Behavior
 
 - Runs only on `pull_request` events.
