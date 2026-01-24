@@ -22,6 +22,8 @@ jobs:
         uses: cca-mooc/motivational-label-action@v3
         with:
           label: motivational
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 ```
 
 ## Inputs
