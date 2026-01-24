@@ -5,9 +5,6 @@ branding:
   icon: award
   color: "yellow"
 inputs:
-  github-token:
-    description: "GitHub token used to post the comment."
-    required: true
   label:
     description: "Label that triggers the motivational comment."
     required: false

@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.0.0] - 2026-01-24
+
+### Breaking Changes
+
+- **Removed `github-token` input.** The action now automatically uses the `GITHUB_TOKEN` provided by GitHub Actions through the `github.token` context. Users must ensure their workflow has the `pull-requests: write` permission.
+
+### Changed
+
+- Improved error messages when permissions are insufficient, providing clear guidance on required permissions.
+- Simplified action configuration by removing the need to explicitly pass the GitHub token.
+
+### Migration Guide
+
+Remove the `github-token` input from your workflow and ensure you have the required permissions:
+
+```yaml
+# Before (v2)
+- uses: cca-mooc/motivational-label-action@v2
+  with:
+    github-token: ${{ github.token }}
+    label: motivational
+
+# After (v3)
+permissions:
+  pull-requests: write
+
+jobs:
+  motivate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: cca-mooc/motivational-label-action@v3
+        with:
+          label: motivational
+```
+
 ## [2.0.0] - 2026-01-24
 
 ### Breaking Changes

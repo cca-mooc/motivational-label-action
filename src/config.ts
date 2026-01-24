@@ -1,3 +1,5 @@
+import * as core from "@actions/core";
+
 const DEFAULT_LABEL = "motivational";
 
 export type Config = {
@@ -6,20 +8,18 @@ export type Config = {
 };
 
 export function getConfig(): Config {
-  const token = getInput("github-token", { required: true });
+  // GitHub automatically provides GITHUB_TOKEN environment variable
+  // which is equivalent to github.token context
+  const token = process.env.GITHUB_TOKEN || "";
 
-  const label = (getInput("label") || DEFAULT_LABEL).toLowerCase();
-
-  return { token, label };
-}
-
-function getInput(name: string, options?: { required?: boolean }): string {
-  const envName = `INPUT_${name.replace(/ /g, "_").replace(/-/g, "_").toUpperCase()}`;
-  const value = process.env[envName];
-
-  if ((value === undefined || value.trim() === "") && options?.required) {
-    throw new Error(`Input '${name}' is required but was not provided.`);
+  if (!token) {
+    throw new Error(
+      "GITHUB_TOKEN is not available. This should be automatically provided by GitHub Actions.",
+    );
   }
 
-  return value ? value.trim() : "";
+  // Read the label input using @actions/core
+  const label = (core.getInput("label") || DEFAULT_LABEL).toLowerCase();
+
+  return { token, label };
 }

@@ -1,6 +1,6 @@
 {
     "name": "motivational-label-action",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "description": "GitHub Action that posts a motivational comment on pull requests with a specific label.",
     "main": "dist/index.js",
     "scripts": {
@@ -20,5 +20,8 @@
     "devDependencies": {
         "@types/node": "25.0.10",
         "typescript": "5.9.3"
+    },
+    "dependencies": {
+        "@actions/core": "2.0.2"
     }
 }

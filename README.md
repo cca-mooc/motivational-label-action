@@ -19,33 +19,41 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Add motivation
-        uses: cca-mooc/motivational-label-action@v2
+        uses: cca-mooc/motivational-label-action@v3
         with:
-          github-token: ${{ github.token }}
           label: motivational
 ```
 
 ## Inputs
 
-- `github-token` (required): Token used to post the comment.
 - `label` (optional): Label that triggers the motivational comment. Defaults to `motivational`.
-- Quotes are fetched dynamically from https://type.fit/api/quotes.
+
+## Permissions
+
+The action automatically uses the `GITHUB_TOKEN` provided by GitHub Actions. Your workflow must grant the following permission:
+
+```yaml
+permissions:
+  pull-requests: write
+```
+
+Quotes are fetched dynamically from https://type.fit/api/quotes.
 
 ## Versioning
 
 Consumers of this action can choose how strictly to pin versions:
 
-- Use `@v2` to get the latest non-breaking v2.x updates.
-- Use `@v2.0.0` to pin to a specific release.
+- Use `@v3` to get the latest non-breaking v3.x updates.
+- Use `@v3.0.0` to pin to a specific release.
 - For maximum supply-chain security, pin to a full commit SHA.
 
-Maintainers: keep the movable major tag up to date with the latest v2 release. For example, after publishing `v2.0.0`, set `v2` to point to that tag:
+Maintainers: keep the movable major tag up to date with the latest v3 release. For example, after publishing `v3.0.0`, set `v3` to point to that tag:
 
 ```bash
-# Create or update the major tag to the v2.0.0 release
-git tag -f v2 v2.0.0
+# Create or update the major tag to the v3.0.0 release
+git tag -f v3 v3.0.0
 # Push the major tag (force is expected when moving the tag between releases)
-git push origin v2 --force
+git push origin v3 --force
 ```
 
 ## Behavior
