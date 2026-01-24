@@ -1,10 +1,10 @@
 {
     "name": "motivational-label-action",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "GitHub Action that posts a motivational comment on pull requests with a specific label.",
     "main": "dist/index.js",
     "scripts": {
-        "build": "tsc --project tsconfig.json",
+        "build": "tsc --project tsconfig.json && ncc build dist/index.js -o dist",
         "lint": "npm run build"
     },
     "keywords": [
@@ -19,6 +19,7 @@
     },
     "devDependencies": {
         "@types/node": "25.0.10",
+        "@vercel/ncc": "0.38.1",
         "typescript": "5.9.3"
     },
     "dependencies": {

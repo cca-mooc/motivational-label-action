@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.1] - 2026-01-24
+
+### Fixed
+
+- **Fixed missing `@actions/core` dependency at runtime.** The action now properly bundles all dependencies using `@vercel/ncc`, ensuring the action works out-of-the-box without requiring `node_modules/` to be committed.
+
 ## [3.0.0] - 2026-01-24
 
 ### Breaking Changes
