@@ -20,9 +20,9 @@
     "devDependencies": {
         "@types/node": "25.0.10",
         "@vercel/ncc": "0.38.1",
-        "typescript": "5.9.3"
+        "typescript": "6.0.2"
     },
     "dependencies": {
-        "@actions/core": "2.0.2"
+        "@actions/core": "3.0.0"
     }
 }
